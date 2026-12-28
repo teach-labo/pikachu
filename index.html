@@ -112,6 +112,13 @@ tr.me td{background:var(--panel2);color:var(--accent);font-weight:800}
 .sheet .btns{display:flex;flex-direction:column;gap:10px}
 .big-score{display:block;font-size:2.8rem;font-weight:800;color:var(--accent);margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{overflow:hidden}
+#stage{position:fixed!important}
+#stage.port #menu{grid-template-columns:1fr;gap:20px;padding:32px 32px;align-content:start;overflow:auto;height:100%;box-sizing:border-box}
+.port .m-right{min-height:260px}
+.port .play{flex-direction:column;align-items:center;padding:10px 12px;gap:14px}
+.port #board{zoom:.74}.port .side{width:100%;flex:none}
+.port .top{gap:8px;padding:8px 10px}
 </style>
 </head>
 <body>
@@ -209,9 +216,10 @@ const $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- fixed 1280x720 stage, scaled to window ---------- */
 function fit(){
-  const s = Math.min(innerWidth / 1280, innerHeight / 720);
-  const st = $('#stage');
-  st.style.transform = `translate(${(innerWidth - 1280 * s) / 2}px,${(innerHeight - 720 * s) / 2}px) scale(${s})`;
+  const p = innerHeight > innerWidth, w = p ? 720 : 1280, h = p ? 1280 : 720;
+  const s = Math.min(innerWidth / w, innerHeight / h), st = document.getElementById('stage');
+  st.classList.toggle('port', p); st.style.width = w + 'px'; st.style.height = h + 'px';
+  st.style.transform = `translate(${(innerWidth - w * s) / 2}px,${(innerHeight - h * s) / 2}px) scale(${s})`;
 }
 addEventListener('resize', fit); fit();
 
