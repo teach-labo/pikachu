@@ -39,6 +39,13 @@ h1,h2,h3,p{margin:0}
 .title svg{width:84px;height:84px;flex:none}
 .title h1{font-size:2.6rem;font-weight:800;line-height:1.1}
 .title p{color:var(--muted);margin-top:2px}
+.preview{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:12px;background:var(--panel);border:2px solid var(--line);border-radius:14px}
+.preview .pv{aspect-ratio:1;padding:5px;display:grid;place-items:center;border:2px solid var(--tile-line);border-radius:10px;background:var(--tile);animation:pvbob 2.6s ease-in-out infinite}
+.preview .pv:nth-child(even){animation-delay:.5s}.preview .pv:nth-child(3n){animation-delay:1s}
+.preview .pv svg{width:100%;height:100%}
+@keyframes pvbob{50%{transform:translateY(-4px)}}
+@media(max-width:600px){.preview{grid-template-columns:repeat(6,1fr);gap:6px;padding:10px}.preview .pv:nth-child(n+7){display:none}}
+@media(prefers-reduced-motion:reduce){.preview .pv{animation:none}}
 label.f,legend{display:block;font-weight:600;margin-bottom:8px;padding:0}
 .inp,select.inp{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:var(--panel)}
 .inp[aria-invalid="true"]{border-color:#ff8a80}
@@ -141,6 +148,7 @@ html{overflow:hidden}
       <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-star"/></svg>
       <div><h1>Nối Thú</h1><p>Nối hình giống nhau, chạm hình để nghe tiếng Anh</p></div>
     </header>
+    <div class="preview" id="preview" aria-hidden="true"></div>
     <div>
       <label class="f" for="name">Tên của bạn</label>
       <input id="name" class="inp" maxlength="16" autocomplete="nickname" placeholder="Ví dụ: Minh Anh" aria-describedby="nameErr">
@@ -260,6 +268,13 @@ const ICONS = [
 ];
 $('#symbols').innerHTML = ICONS.map((o,i) =>
   `<symbol id="ic-${o.k}" viewBox="0 0 64 64"><g filter="url(#rough)" stroke="#3b2f2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${o.s}</g></symbol>`).join('');
+
+// Dải hình minh họa ở bảng bắt đầu: 4 cặp ngẫu nhiên từ bộ hình trong game
+(function(){
+  const pick = ICONS.slice().sort(() => Math.random() - .5).slice(0, 4);
+  const all = pick.concat(pick).sort(() => Math.random() - .5);
+  $('#preview').innerHTML = all.map(o => `<div class="pv"><svg viewBox="0 0 64 64"><use href="#ic-${o.k}"/></svg></div>`).join('');
+})();
 
 /* ---------- sound: pop pop (Web Audio) ---------- */
 let AC = null, sfxOn = store.get(K_SFX, true);
